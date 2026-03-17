@@ -1,0 +1,141 @@
+import { Link } from "react-router-dom";
+import { Shield, Terminal, Trophy, Users, ArrowRight, Flag, Zap } from "lucide-react";
+import heroBg from "@/assets/hero-bg.jpg";
+import Navbar from "@/components/Navbar";
+import { mockChallenges, mockScoreboard } from "@/lib/ctf-data";
+
+const stats = [
+  { label: "Active Challenges", value: "10+", icon: Terminal },
+  { label: "Participants", value: "200+", icon: Users },
+  { label: "Categories", value: "5", icon: Shield },
+  { label: "Total Points", value: "2,600", icon: Trophy },
+];
+
+const categories = [
+  { name: "Web Security", desc: "SQL injection, XSS, CSRF, JWT attacks", color: "border-neon-green/30 hover:border-neon-green/60", icon: "🌐" },
+  { name: "Cryptography", desc: "RSA, AES, hash cracking, cipher analysis", color: "border-neon-cyan/30 hover:border-neon-cyan/60", icon: "🔐" },
+  { name: "Reverse Engineering", desc: "Binary analysis, decompilation, patching", color: "border-neon-purple/30 hover:border-neon-purple/60", icon: "⚙️" },
+  { name: "Digital Forensics", desc: "Memory dumps, PCAP analysis, steganography", color: "border-neon-orange/30 hover:border-neon-orange/60", icon: "🔍" },
+  { name: "Binary Exploitation", desc: "Buffer overflow, format strings, ROP chains", color: "border-neon-red/30 hover:border-neon-red/60", icon: "💥" },
+];
+
+const Index = () => {
+  return (
+    <div className="min-h-screen bg-background">
+      <Navbar />
+
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0">
+          <img src={heroBg} alt="" className="w-full h-full object-cover opacity-40" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/80 to-background" />
+        </div>
+        <div className="relative container mx-auto px-4 py-24 md:py-36 text-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary font-mono text-xs mb-6 animate-pulse-glow">
+            <Zap className="h-3 w-3" />
+            Competition Live Now
+          </div>
+          <h1 className="font-mono font-bold text-4xl md:text-6xl lg:text-7xl text-foreground mb-4 leading-tight">
+            Capture The <span className="text-primary text-glow-green">Flag</span>
+          </h1>
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 leading-relaxed">
+            Test your cybersecurity skills in NxtGenSec's premier CTF competition.
+            Hack challenges, earn points, climb the leaderboard.
+          </p>
+          <div className="flex items-center justify-center gap-4 flex-wrap">
+            <Link
+              to="/challenges"
+              className="px-6 py-3 rounded-md gradient-neon text-primary-foreground font-mono font-semibold hover:opacity-90 transition-opacity flex items-center gap-2"
+            >
+              <Flag className="h-4 w-4" />
+              Start Hacking
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/scoreboard"
+              className="px-6 py-3 rounded-md border border-border bg-card text-foreground font-mono font-medium hover:bg-secondary transition-colors flex items-center gap-2"
+            >
+              <Trophy className="h-4 w-4" />
+              Scoreboard
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="container mx-auto px-4 -mt-8 relative z-10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {stats.map(({ label, value, icon: Icon }) => (
+            <div key={label} className="bg-card border border-border rounded-lg p-4 text-center hover:border-primary/30 transition-colors">
+              <Icon className="h-5 w-5 text-primary mx-auto mb-2" />
+              <div className="font-mono font-bold text-2xl text-foreground text-glow-green">{value}</div>
+              <div className="text-xs text-muted-foreground">{label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Categories */}
+      <section className="container mx-auto px-4 py-20">
+        <h2 className="font-mono font-bold text-2xl text-foreground mb-8 text-center">
+          Challenge <span className="text-primary text-glow-green">Categories</span>
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          {categories.map(({ name, desc, color, icon }) => (
+            <Link
+              to="/challenges"
+              key={name}
+              className={`bg-card border ${color} rounded-lg p-5 transition-all duration-300 group`}
+            >
+              <div className="text-3xl mb-3">{icon}</div>
+              <h3 className="font-mono font-semibold text-sm text-foreground group-hover:text-primary transition-colors mb-1">{name}</h3>
+              <p className="text-xs text-muted-foreground">{desc}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Top Teams Preview */}
+      <section className="container mx-auto px-4 pb-20">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="font-mono font-bold text-2xl text-foreground">
+            Top <span className="text-primary text-glow-green">Teams</span>
+          </h2>
+          <Link to="/scoreboard" className="text-sm font-mono text-primary hover:underline flex items-center gap-1">
+            View All <ArrowRight className="h-3 w-3" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {mockScoreboard.slice(0, 3).map((team) => (
+            <div key={team.rank} className="bg-card border border-border rounded-lg p-5 hover:border-primary/30 transition-colors">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="h-10 w-10 rounded-md bg-secondary flex items-center justify-center font-mono text-sm font-bold text-foreground">
+                  {team.avatar}
+                </div>
+                <div>
+                  <div className="font-mono font-semibold text-foreground">{team.name}</div>
+                  <div className="text-xs text-muted-foreground">Rank #{team.rank}</div>
+                </div>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="font-mono font-bold text-primary text-glow-green">{team.score.toLocaleString()} pts</span>
+                <span className="text-xs text-muted-foreground">{team.solves} solves</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-border py-8">
+        <div className="container mx-auto px-4 text-center">
+          <p className="font-mono text-xs text-muted-foreground">
+            © 2026 <span className="text-primary">NxtGenSec</span> Cybersecurity Division. All rights reserved.
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default Index;
